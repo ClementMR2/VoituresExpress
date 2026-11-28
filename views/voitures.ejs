@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css'/>
+
+    <!-- Compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+<header>
+    <nav>
+        <div class="nav-wrapper blue lighten-1">
+
+            <a href="/" class="left">
+                <i class="material-icons">arrow_back</i>
+            </a>
+
+            <ul class="right">
+                <li><a href="/voitures">Voitures</a></li>
+                <li><a href="/marques">Marques</a></li>
+                <li><a href="/energies">Énergies</a></li>
+            </ul>
+
+        </div>
+    </nav>
+</header>
+<main>
+    <div class="container">
+        <table class="striped">
+            <thead>
+            <tr>
+                <th>MODÈLE</th>
+                <th>MARQUE</th>
+                <th>ÉNERGIE(S)</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <% for (let i = 0; i < modeles.data.length; i++) { %>
+                <% let modelActuel = modeles.data[i] %>
+                <tr>
+                    <td><%= modelActuel.Nom %></td>
+                    <td><%= modelActuel.marque.Nom %></td>
+
+                    <td>
+                        <% for (let j = 0; j < modelActuel.energies.length; j++) { %>
+                        <%= modelActuel.energies[j].Nom %>
+                        <% } %>
+                    </td>
+                </tr>
+            <% } %>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
